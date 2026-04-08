@@ -1,0 +1,19 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[user]
+	email = your_email@example.com
+	name = Your Name
+[remote "origin"]
+	url = https://github.com/Asi-lab-coder/DeepShield.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[remote "New"]
+	url = https://github.com/Asi-lab-coder/DeepShield.git
+	fetch = +refs/heads/*:refs/remotes/New/*
+[remote "new-name"]
+	url = https://github.com/Asi-lab-coder/DeepShield.git
+	fetch = +refs/heads/*:refs/remotes/new-name/*

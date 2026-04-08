@@ -1,0 +1,343 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, CheckCircle, Book } from 'lucide-react';
+
+interface Lesson {
+  id: string;
+  course_id: string;
+  title: string;
+  content: string;
+  order_index: number;
+  duration: string;
+}
+
+const LessonView = () => {
+  const { courseId, lessonId } = useParams();
+  const navigate = useNavigate();
+  const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [allLessons, setAllLessons] = useState<Lesson[]>([]);
+  const [isCompleted, setIsCompleted] = useState(false);
+
+  useEffect(() => {
+    const sampleLessons: Lesson[] = [
+      {
+        id: '1',
+        course_id: courseId || '1',
+        title: 'Introduction to Deepfakes',
+        content: `# What are Deepfakes?
+
+Deepfakes are synthetic media in which a person's likeness is replaced with someone else's using artificial intelligence and deep learning techniques. The term combines "deep learning" and "fake."
+
+## Key Characteristics
+
+1. **AI-Generated**: Created using neural networks and machine learning
+2. **Highly Realistic**: Can be difficult to detect with the naked eye
+3. **Multiple Forms**: Can be images, videos, or audio recordings
+4. **Evolving Technology**: Continuously improving in quality and accessibility
+
+## How Deepfakes Are Created
+
+Deepfakes typically use a technology called Generative Adversarial Networks (GANs). Here's how it works:
+
+### The Process
+1. **Data Collection**: Gather thousands of images/videos of the target person
+2. **Training**: Feed data into AI algorithms that learn facial features
+3. **Generation**: AI creates new synthetic content that mimics the target
+4. **Refinement**: Multiple iterations to improve realism
+
+## Types of Deepfakes
+
+### Face Swap
+Replacing one person's face with another in a video or image.
+
+### Face Reenactment
+Manipulating facial expressions and movements to match a source video.
+
+### Voice Cloning
+Creating synthetic audio that sounds like a specific person.
+
+### Full Body Deepfakes
+Manipulating entire body movements and gestures.
+
+## Why Deepfakes Matter
+
+- **Misinformation**: Can spread false information rapidly
+- **Privacy Violations**: Used for harassment and revenge porn
+- **Identity Theft**: Impersonation for fraud
+- **Political Manipulation**: Fake videos of public figures
+- **Reputation Damage**: Creating false evidence against individuals
+
+## Detection Challenges
+
+Detecting deepfakes is becoming increasingly difficult as the technology improves. However, there are still telltale signs:
+
+- Unnatural blinking patterns
+- Inconsistent lighting
+- Strange facial movements
+- Audio-visual mismatches
+- Edge artifacts around faces
+- Color inconsistencies
+
+## The Arms Race
+
+As detection methods improve, so do creation techniques. This creates an ongoing technological arms race between creators and detectors.
+
+## Legal and Ethical Considerations
+
+Many jurisdictions are developing laws specifically targeting deepfake abuse. Understanding the legal landscape is crucial for both creators and victims.`,
+        order_index: 1,
+        duration: '15 min'
+      },
+      {
+        id: '2',
+        course_id: courseId || '1',
+        title: 'History and Evolution',
+        content: `# The Evolution of Deepfake Technology
+
+## Early Beginnings (2014-2017)
+
+### 2014: GANs Invented
+Ian Goodfellow introduces Generative Adversarial Networks, laying the foundation for deepfake technology.
+
+### 2017: Face2Face
+Researchers demonstrate real-time facial reenactment technology, showing the potential for manipulation.
+
+### Late 2017: Reddit's "Deepfakes"
+The term "deepfake" originates from a Reddit user who posted AI-generated fake celebrity videos.
+
+## Rapid Development (2018-2020)
+
+### 2018: Deepfake Apps Emerge
+- Consumer-facing apps make the technology accessible
+- Growing concern about misuse for harassment
+- First deepfake detection challenges launched
+
+### 2019: Mainstream Awareness
+- Major media outlets report on deepfake dangers
+- Social media platforms ban non-consensual deepfakes
+- Academic research intensifies
+
+### 2020: COVID-19 Era
+- Increased online presence makes more training data available
+- Deepfake scams and misinformation surge
+- Detection technology advances significantly
+
+## Modern Era (2021-Present)
+
+### Sophistication Increases
+- Real-time deepfakes become possible
+- Voice cloning reaches near-perfect accuracy
+- Full-body manipulation improves dramatically
+
+### Legal Framework Develops
+- Multiple countries pass anti-deepfake laws
+- Platform policies strengthen
+- Victim support systems emerge
+
+### Detection Evolution
+- AI-powered detection tools improve
+- Blockchain verification methods introduced
+- Multi-modal analysis becomes standard
+
+## Key Milestones
+
+1. **First Viral Celebrity Deepfake** (2017)
+2. **First Political Deepfake Scandal** (2018)
+3. **Major Platform Bans** (2019)
+4. **First Deepfake Conviction** (2020)
+5. **Real-time Generation** (2021)
+6. **Advanced Detection Tools** (2022)
+7. **Comprehensive Legal Framework** (2023)
+
+## Technical Evolution
+
+### Generation 1: Basic Face Swaps
+- Low quality, obvious artifacts
+- Required significant manual work
+- Limited to frontal faces
+
+### Generation 2: Improved Realism
+- Better skin texture
+- Natural lighting adaptation
+- More facial angles supported
+
+### Generation 3: Advanced AI
+- Minimal training data required
+- Real-time generation possible
+- Voice and video synchronization
+
+### Generation 4: Current State
+- Indistinguishable from real content
+- Automated pipeline
+- Cross-modal generation (text-to-video)
+
+## Impact on Society
+
+The evolution of deepfakes has had far-reaching consequences:
+
+- **Journalism**: Increased need for verification
+- **Politics**: New form of disinformation
+- **Entertainment**: Creative opportunities and risks
+- **Legal System**: New categories of crimes
+- **Personal Safety**: Novel harassment vectors
+
+## Future Predictions
+
+Experts predict the following developments:
+
+1. **Ubiquitous Generation**: Anyone can create deepfakes easily
+2. **Perfect Detection**: AI that can identify all fakes
+3. **Blockchain Verification**: Content authenticity tracking
+4. **Legal Maturity**: Comprehensive global regulations
+5. **Cultural Adaptation**: Society learns to question all media`,
+        order_index: 2,
+        duration: '20 min'
+      }
+    ];
+
+    setAllLessons(sampleLessons);
+    const currentLesson = sampleLessons.find(l => l.id === lessonId || l.order_index === 1);
+    if (currentLesson) {
+      setLesson(currentLesson);
+    }
+  }, [courseId, lessonId]);
+
+  const handleComplete = () => {
+    setIsCompleted(true);
+    setTimeout(() => {
+      const currentIndex = allLessons.findIndex(l => l.id === lesson?.id);
+      if (currentIndex < allLessons.length - 1) {
+        const nextLesson = allLessons[currentIndex + 1];
+        navigate(`/lesson/${courseId}/${nextLesson.id}`);
+        setIsCompleted(false);
+      } else {
+        navigate(`/course-complete/${courseId}`);
+      }
+    }, 1500);
+  };
+
+  const goToPrevious = () => {
+    const currentIndex = allLessons.findIndex(l => l.id === lesson?.id);
+    if (currentIndex > 0) {
+      const prevLesson = allLessons[currentIndex - 1];
+      navigate(`/lesson/${courseId}/${prevLesson.id}`);
+    }
+  };
+
+  const goToNext = () => {
+    const currentIndex = allLessons.findIndex(l => l.id === lesson?.id);
+    if (currentIndex < allLessons.length - 1) {
+      const nextLesson = allLessons[currentIndex + 1];
+      navigate(`/lesson/${courseId}/${nextLesson.id}`);
+    }
+  };
+
+  if (!lesson) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <Book className="h-16 w-16 text-gray-300 mx-auto mb-4" />
+          <p className="text-gray-600">Loading lesson...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen py-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <button
+          onClick={() => navigate('/learning')}
+          className="flex items-center text-purple-600 hover:text-purple-700 mb-6"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back to Courses
+        </button>
+
+        <div className="bg-white rounded-2xl shadow-lg p-8 mb-6">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-800 mb-2">{lesson.title}</h1>
+              <p className="text-gray-600">Lesson {lesson.order_index} • {lesson.duration}</p>
+            </div>
+            {isCompleted && (
+              <div className="flex items-center text-green-600">
+                <CheckCircle className="h-6 w-6 mr-2" />
+                <span className="font-semibold">Completed!</span>
+              </div>
+            )}
+          </div>
+
+          <div className="prose max-w-none">
+            {lesson.content.split('\n').map((line, index) => {
+              if (line.startsWith('# ')) {
+                return <h1 key={index} className="text-2xl font-bold text-gray-800 mt-6 mb-4">{line.slice(2)}</h1>;
+              }
+              if (line.startsWith('## ')) {
+                return <h2 key={index} className="text-xl font-bold text-gray-800 mt-5 mb-3">{line.slice(3)}</h2>;
+              }
+              if (line.startsWith('### ')) {
+                return <h3 key={index} className="text-lg font-bold text-gray-700 mt-4 mb-2">{line.slice(4)}</h3>;
+              }
+              if (line.startsWith('- ')) {
+                return <li key={index} className="text-gray-700 ml-6">{line.slice(2)}</li>;
+              }
+              if (line.trim() === '') {
+                return <br key={index} />;
+              }
+              return <p key={index} className="text-gray-700 leading-relaxed mb-3">{line}</p>;
+            })}
+          </div>
+        </div>
+
+        <div className="flex justify-between items-center">
+          <button
+            onClick={goToPrevious}
+            disabled={lesson.order_index === 1}
+            className="px-6 py-3 bg-gray-200 text-gray-600 rounded-xl hover:bg-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Previous
+          </button>
+
+          {lesson.order_index === allLessons.length ? (
+            <button
+              onClick={handleComplete}
+              disabled={isCompleted}
+              className="px-8 py-3 bg-gradient-to-r from-green-600 to-teal-600 text-white rounded-xl hover:scale-105 transition-transform disabled:opacity-50 flex items-center"
+            >
+              {isCompleted ? (
+                <>
+                  <CheckCircle className="h-5 w-5 mr-2" />
+                  Completed!
+                </>
+              ) : (
+                'Complete Course'
+              )}
+            </button>
+          ) : (
+            <button
+              onClick={handleComplete}
+              disabled={isCompleted}
+              className="px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl hover:scale-105 transition-transform disabled:opacity-50 flex items-center"
+            >
+              {isCompleted ? (
+                <>
+                  <CheckCircle className="h-5 w-5 mr-2" />
+                  Completed!
+                </>
+              ) : (
+                <>
+                  Complete & Continue
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </>
+              )}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default LessonView;
